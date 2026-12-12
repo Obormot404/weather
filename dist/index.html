@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6fa">
+  <meta name="description" content="Текущая погода по координатам на одной карте.">
+  <title>Погода</title>
+  <link rel="icon" href="sky.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main class="workspace empty">
+    <h1><img src="sky.svg" width="56" height="42" alt="">Погода</h1>
+    <section class="search panel" aria-label="Поиск погоды">
+      <form id="coordinates-form" novalidate>
+        <div class="coordinates">
+          <label>Широта <input id="latitude" name="latitude" inputmode="decimal" placeholder="56.838" required aria-describedby="search-message"></label>
+          <label>Долгота <input id="longitude" name="longitude" inputmode="decimal" placeholder="60.605" required aria-describedby="search-message"></label>
+        </div>
+        <button type="submit" class="primary">Показать погоду</button>
+      </form>
+      <p class="search__message" id="search-message" role="status"></p>
+    </section>
+
+    <div class="results" id="results" hidden>
+      <section class="featured panel" id="featured" aria-label="Текущая погода" aria-live="polite"></section>
+
+      <section class="saved panel" aria-labelledby="saved-title">
+        <h2 id="saved-title">Мои места</h2>
+        <ul class="places" id="places"></ul>
+      </section>
+
+      <section class="map-panel panel" aria-labelledby="map-title">
+        <div class="section-header">
+          <h2 id="map-title">Карта</h2>
+          <a id="open-map" href="https://www.openstreetmap.org/" target="_blank" rel="noopener">Открыть в OpenStreetMap</a>
+        </div>
+        <div class="map" id="map" tabindex="0" aria-label="Карта мест. Стрелки перемещают карту">
+          <div class="map__tiles" aria-hidden="true"></div>
+          <div class="map__markers"></div>
+          <button type="button" class="overview" hidden>Все места</button>
+          <div class="map__controls" role="group" aria-label="Масштаб карты">
+            <button type="button" data-zoom="1" aria-label="Приблизить">+</button>
+            <button type="button" data-zoom="-1" aria-label="Отдалить">−</button>
+          </div>
+          <a class="map__credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>
+        </div>
+      </section>
+      <footer class="footer">Данные о погоде <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></footer>
+    </div>
+  </main>
+
+  <template id="weather-template">
+    <div class="featured__body">
+      <div class="featured__location">
+        <h2 data-weather="name"></h2>
+        <p data-weather="region"></p>
+      </div>
+      <div class="featured__clock"><span>Местное время</span><time data-weather="time"></time></div>
+      <div class="featured__reading">
+        <output class="temperature" data-weather="temperature" for="latitude longitude" aria-label="Текущая температура"></output>
+        <p data-weather="condition"></p>
+        <p class="featured__feels" data-weather="feels"></p>
+      </div>
+      <div class="weather-icon featured__icon" data-weather="icon" aria-hidden="true">
+        <i class="weather-icon__orb"></i><i class="weather-icon__cloud"></i><i class="weather-icon__fall"></i>
+      </div>
+      <dl class="metrics">
+        <div><dt>Ветер</dt><dd data-weather="wind"></dd></div>
+        <div><dt>Влажность</dt><dd data-weather="humidity"></dd></div>
+        <div><dt>Осадки</dt><dd data-weather="precipitation"></dd></div>
+      </dl>
+    </div>
+  </template>
+
+  <template id="place-template">
+    <li class="place">
+      <button class="place__select" type="button">
+        <span class="place__text"><strong class="place__name"></strong><small class="place__description"></small></span>
+        <span class="place__temperature"></span>
+      </button>
+      <button class="place__remove" type="button">×</button>
+    </li>
+  </template>
+</body>
+</html>
